@@ -212,6 +212,12 @@ for i in $(seq 1 $MAX_ATTEMPTS_NAS); do
     # Check robusto: risponde via SSH e NFS
     if ssh -o BatchMode=yes -o ConnectTimeout=5 "$NAS_USER"@"$NAS_IP" exit >/dev/null 2>&1 && showmount -e "$NAS_IP" >/dev/null 2>&1; then
         echo "NAS online e accessibile via SSH/NFS (Controllo iniziale)!" | tee -a "$RSYNC_LOG"
+
+        # ---> ABILITA LO STORAGE IN PROXMOX <---
+	    echo "Abilitazione dello storage Proxmox 'NAS'..." | tee -a "$RSYNC_LOG"
+	    pvesm set NAS --disable 0
+        sleep 15
+
         break
     fi
     echo "Tentativo $i di $MAX_ATTEMPTS_NAS. NAS non ancora pronto. Attesa di $SLEEP_TIME_NAS secondi..." | tee -a "$RSYNC_LOG"
@@ -315,6 +321,11 @@ fi
 
 # Spegnimento del NAS
 if [ "$ENABLE_SHUTDOWN_NAS" == "true" ]; then
+
+    # ---> DISABILITA LO STORAGE IN PROXMOX <---
+    echo "Disabilitazione dello storage Proxmox 'NAS' prima dello spegnimento" | tee -a "$RSYNC_LOG"
+    pvesm set NAS --disable 1
+    
     echo "Spegnimento del NAS." | tee -a "$RSYNC_LOG"
     ssh "$NAS_USER"@"$NAS_IP" "sudo /sbin/qpoweroff"
 else
