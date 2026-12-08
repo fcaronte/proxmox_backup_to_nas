@@ -8,7 +8,7 @@
 
 # 🇮🇹 Automatic Proxmox NAS Backup (Italiano)
 
-## 🚀 Automatic Proxmox NAS Backup (v2.1.0)
+## 🚀 Automatic Proxmox NAS Backup (v2.1.1)
 
 [![Bash Script](https://img.shields.io/badge/language-Bash-4EAA25.svg)](https://www.gnu.org/software/bash/)
 [![Proxmox](https://img.shields.io/badge/Platform-Proxmox-E57020.svg)](https://www.proxmox.com)
@@ -52,7 +52,7 @@ Lo script va eseguito sull'**host Proxmox** come `root`.
 ## 📥 Installazione
 
 ```bash
-wget -qO /root/avvia_nas_e_backup.sh https://github.com/fcaronte/automatic-proxmox-nas-backup.sh/raw/refs/heads/main/automatic-proxmox-nas-backup.sh
+wget -qO /root/avvia_nas_e_backup.sh https://raw.githubusercontent.com/fcaronte/proxmox_backup_to_nas/refs/heads/main/avvia_nas_e_backup.sh
 chmod +x /root/avvia_nas_e_backup.sh
 ```
 
@@ -66,7 +66,7 @@ Poi crea il file di configurazione `/root/avvia_nas_e_backup.conf` (vedi sotto) 
 
 ## ⚙️ Configurazione
 
-Tutti i valori hanno un default nello script e vengono sovrascritti da `/root/avvia_nas_e_backup.conf`. Esempio:
+Lo script contiene solo valori di esempio: i tuoi dati vanno in `/root/avvia_nas_e_backup.conf`, che li sovrascrive. Le variabili non presenti nel file mantengono il default. **Se il file manca, lo script si ferma subito con un errore.** Esempio:
 
 ```bash
 # Opzioni
@@ -196,7 +196,7 @@ Esempio di notifica:
 
 # 🇬🇧 Automatic Proxmox NAS Backup (English)
 
-## 🚀 Automatic Proxmox NAS Backup (v2.1.0)
+## 🚀 Automatic Proxmox NAS Backup (v2.1.1)
 
 [![Bash Script](https://img.shields.io/badge/language-Bash-4EAA25.svg)](https://www.gnu.org/software/bash/)
 [![Proxmox](https://img.shields.io/badge/Platform-Proxmox-E57020.svg)](https://www.proxmox.com)
@@ -240,7 +240,7 @@ Run the script on the **Proxmox host** as `root`.
 ## 📥 Installation
 
 ```bash
-wget -qO /root/avvia_nas_e_backup.sh https://github.com/fcaronte/automatic-proxmox-nas-backup.sh/raw/refs/heads/main/automatic-proxmox-nas-backup.sh
+wget -qO /root/avvia_nas_e_backup.sh https://raw.githubusercontent.com/fcaronte/proxmox_backup_to_nas/refs/heads/main/avvia_nas_e_backup.sh
 chmod +x /root/avvia_nas_e_backup.sh
 ```
 
@@ -254,7 +254,7 @@ Then create the configuration file `/root/avvia_nas_e_backup.conf` (see the Ital
 
 ## ⚙️ Configuration
 
-Every value has a default in the script and is overridden by `/root/avvia_nas_e_backup.conf`.
+The script only contains example values: your data goes in `/root/avvia_nas_e_backup.conf`, which overrides them. Variables missing from the file keep their default. **If the file is missing, the script stops immediately with an error.**
 
 | Variable | Default | Description |
 | --- | --- | --- |
