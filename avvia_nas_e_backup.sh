@@ -2,7 +2,7 @@
 
 # ==============================================================================================
 # SCRIPT: avvia_nas_e_backup.sh - by fcaronte
-# VERSIONE: 2.1.0
+# VERSIONE: 2.1.1
 #
 # 1. Accende il NAS tramite Wake-on-LAN (se non è già acceso).
 # 2. Attende che il NAS sia raggiungibile e abilita lo storage Proxmox.
@@ -23,6 +23,9 @@
 #   nosync       salta la sincronizzazione rclone
 #   noshutdown   non spegne il NAS alla fine
 # ==============================================================================================
+
+# Cron parte con un PATH ridotto, senza /usr/sbin (showmount, pvesm, qm, pct)
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 
 CONFIG_FILE="/root/avvia_nas_e_backup.conf"
 
@@ -86,7 +89,7 @@ HA_CLICK_URL=""
 
 [ -f "$CONFIG_FILE" ] && source "$CONFIG_FILE"
 
-SCRIPT_VERSION="2.1.0"
+SCRIPT_VERSION="2.1.1"
 HOST_NAME=$(hostname -s)
 HOST_IP=$(hostname -I | awk '{print $1}')
 
